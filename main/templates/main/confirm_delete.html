@@ -1,10 +1,19 @@
 {% extends 'base.html' %}
 
 {% block main %}
-<p><b>{{ new.name }}</b>siz rostan ham o'chirmoqchimisiz?</p>
+{% if new %}
+<p><b>{{ new.name }}</b> yangiligini rostan ham o'chirmoqchimisiz?</p>
 <form method="post">
     {% csrf_token %}
     <button type="submit" class="btn btn-danger">Ha</button>
 </form>
-<a href="{% url 'detail' new.id%}" class="btn btn-success">Ortga</a>
+<a href="{% url 'detail' new.id %}" class="btn btn-success">Ortga</a>
+{% elif category %}
+<p><b>{{ category.name }}</b> kategoriyasini rostan ham o'chirmoqchimisiz?</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Ha</button>
+</form>
+<a href="{% url 'category_new' category.id %}" class="btn btn-success">Ortga</a>
+{% endif %}
 {% endblock main %}

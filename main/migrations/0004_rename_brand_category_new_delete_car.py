@@ -7,7 +7,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('main', '0003_rename_type_car_text_alter_car_brand'),
+        ('main', '0001_initial'),
     ]
 
     operations = [

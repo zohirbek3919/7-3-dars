@@ -1,38 +1,51 @@
 {% extends 'base.html'%}
 
 {% block content %}
-<div class="row row-cols-1 row-cols-md-3 g-4">
-  {% for new in news %}
-  <div class="col">
-      < class="card h-100">
+<div class="card h-100">
 
-          {% if new.image %}
-          <img src="{{ new.image.url }}" class="card-img-top" style="height: 220px; object-fit: cover;">
-          {% else %}
-          <img src="https://www.shutterstock.com/image-vector/image-not-found-failure-network-260nw-2330163829.jpg" class="card-img-top" style="height: 220px; object-fit: cover;">
-          {% endif %}
+    {% if new.image %}
+    <img src="{{ new.image.url }}" class="card-img-top" style="width: 100%; object-fit: contain;">
+    {% else %}
+    <img src="https://www.shutterstock.com/image-vector/image-not-found-failure-network-260nw-2330163829.jpg" class="card-img-top" style="width: 100%; object-fit: contain;">
+    {% endif %}
 
-          <div class="card-body">
-              <h5 class="card-title">{{ new.type }}</h5>
-              <p class="card-text">{{ new.text|linebreaksbr }}</p>
-          </div>
-          
-          <div class="card-body d-flex justify-content-between">
-            <div>
-                <a href="{% url 'update_new' new_id %}">Update</a>
+    <div class="card-body">
+        <h5 class="card-title">{{ new.type }}</h5>
+        <p class="card-text">{{ new.text|linebreaksbr }}</p>
+    </div>
 
-            </div>
-            <div>
-                <a href="{% url 'delete_new' new_id %}">Delete</a>
-            </div>
-          </div>
+    <div class="card-body d-flex justify-content-between">
+        {% if request.user.is_authenticated %}
+        <div>
+            <a href="{% url 'update_new' new.id %}" class="btn btn-warning">Update</a>
+        </div>
+        <div>
+            <a href="{% url 'delete_new' new.id %}" class="btn btn-danger">Delete</a>
+        </div>
+        {% endif %}
+    </div>
 
-          <div class="card-footer">
-              <small class="text-muted">{{ new.author }}</small>
-          </div>
+    <div class="card-footer">
+        <small class="text-muted">{{ new.name }}</small>
+    </div>
+    <div class="card-body">
+        <form method="post">
 
-      </div>
-  </div>
-  {% endfor %}
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button class="btn btn-primary">Save Comment</button>
+        </form>
+    </div>
+
 </div>
+
+<script>
+    const textarea = document.getElementById("myTextarea");
+  
+    textarea.addEventListener("input", function () {
+      this.style.height = "auto";
+      this.style.height = this.scrollHeight + "px";
+    });
+  </script>
+  
 {% endblock content %}
