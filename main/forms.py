@@ -65,3 +65,16 @@ class ComentForm(forms.ModelForm):
     class Meta:
         model = Comment
         fields = ('text', 'user', 'book')
+        widgets = {
+            'text': forms.Textarea(attrs={
+                'class': 'form-control',
+                'rows': 2,
+                'id': 'myTextarea',
+            }),
+            'user': forms.Select(attrs={
+                'class': 'form-control',
+            }),
+            'book': forms.Select(attrs={
+                'class': 'form-control',
+            }),
+        }

@@ -41,7 +41,7 @@ class New(models.Model):
 class Comment(models.Model):
     text = models.TextField()
     created = models.DateTimeField(auto_now_add=True)
-    book = models.ForeignKey(New, on_delete=models.PROTECT)
+    book = models.ForeignKey(New, on_delete=models.PROTECT, related_name='comments')
     user = models.ForeignKey(User, on_delete=models.PROTECT)
 
 
